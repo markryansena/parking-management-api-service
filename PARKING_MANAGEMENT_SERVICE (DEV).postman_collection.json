@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "45a91ab2-5b65-4fd7-8e2d-413d7512b24d",
+    "name": "PARKING_MANAGEMENT_SERVICE (DEV)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "4228121"
+  },
+  "item": [
+    {
+      "name": "GET REGISTERED VEHICLE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/smartpark/vehicle/all",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "vehicle",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "VEHICLE REGISTRATION",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"vehicleTypeId\" : 1,\r\n    \"licensePlate\" : \"SPID-3YM!@\",\r\n    \"ownerFirstName\" : \"PETER\",\r\n    \"ownerLastName\" : \"PARKER\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/smartpark/vehicle/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "vehicle",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "VEHICLE PARK ENTRANCE",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"lot_id\" : \"LOT001\",\r\n    \"license_plate\" : \"XME-123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/smartpark/parking-session/entrance",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "parking-session",
+            "entrance"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "VEHICLE PARK EXIT",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"lot_id\" : \"LOT001\",\r\n    \"license_plate\" : \"XME-123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/smartpark/parking-session/exit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "parking-session",
+            "exit"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET ALL PARKING LOTS",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/smartpark/parkinglot/all",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "parkinglot",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET PARKING LOT AVAILABILITY",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/smartpark/parkinglot/LOT002/occupancy",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "smartpark",
+            "parkinglot",
+            "LOT002",
+            "occupancy"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "LOGIN",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"Password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

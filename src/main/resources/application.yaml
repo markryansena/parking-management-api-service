@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: parking-management-api-service
+  datasource:
+    url: jdbc:h2:~/smartpark;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:   
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  
+jwt:
+    secret: SmartParkSecretKeyForJwtAuthentication2026SmartPark123
+    expiration: 3600000   # 1 hour in milliseconds
+
+smartpark:
+  security:
+    username: admin
+    password: Password123

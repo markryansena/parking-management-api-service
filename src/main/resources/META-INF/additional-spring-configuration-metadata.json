@@ -1,0 +1,23 @@
+{"properties": [
+  {
+    "name": "jwt.secret",
+    "type": "java.lang.String",
+    "description": "Secret for JWT."
+  },
+  {
+    "name": "jwt.expiration",
+    "type": "java.lang.Integer",
+    "description": "Expiration time for JWT in milliseconds."
+  },
+   {
+    "name": "smartpark.security.username",
+    "type": "java.lang.String",
+    "description": "Username credentials for smartpark security."
+  },
+  {
+    "name": "smartpark.security.password",
+    "type": "java.lang.String",
+    "description": "Password credentials for smartpark security."
+  }
+ 
+]}
