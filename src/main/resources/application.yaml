@@ -11,12 +11,18 @@ spring:
       enabled: true
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
   
 jwt:
-    secret: SmartParkSecretKeyForJwtAuthentication2026SmartPark123
+    secret: ENC(3ZNjgMA9Agln7p1V5Y8AB6Ish/nX12jbviFVPuuhdh6aN+Pv/lzNoRCEKWhd82M1wS1Cz6X1icSqfICX2wiL8GNRpFgZwzE+6mdsfikmMiHi0zCFNoQY4vWBU6HY2cHa) # SmartParkSecretKeyForJwtAuthentication2026SmartPark123
     expiration: 3600000   # 1 hour in milliseconds
+
+jasypt:
+  encryptor:
+    algorithm: PBEWITHHMACSHA512ANDAES_256
 
 smartpark:
   security:
-    username: admin
-    password: Password123
+    username: ENC(e363lo0uusSCaVr2Kn3xLifWnM2xftG763TFkK5iu6ENU6y/xNHWGDax+X3eR27o)
+    password: ENC(DS3S1GPYhe2ZlHSaLAx9oA4xShtjbKW630WgPM7Pk2bW93ne4t/GMf8Q6McpLaKl)
