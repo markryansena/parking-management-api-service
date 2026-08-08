@@ -1,36 +1,32 @@
 package com.smartpark.parking_management_service.service;
 
-import java.math.BigDecimal;
-import java.sql.Timestamp;
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import java.sql.Timestamp;
+import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-
-import com.smartpark.parking_management_service.constant.ParkingSessionStatus;
-import com.smartpark.parking_management_service.dto.request.ParkingSessionRequestDTO;
-import com.smartpark.parking_management_service.dto.response.ParkingSessionResponseDTO;
-import com.smartpark.parking_management_service.entity.ParkingLotEntity;
-import com.smartpark.parking_management_service.entity.ParkingSessionEntity;
-import com.smartpark.parking_management_service.entity.ParkingSessionStatusEntity;
-import com.smartpark.parking_management_service.entity.VehicleEntity;
-import com.smartpark.parking_management_service.exception.ParkingLotFullException;
-import com.smartpark.parking_management_service.exception.ParkingLotNotFoundException;
-import com.smartpark.parking_management_service.exception.VehicleAlreadyParkedException;
-import com.smartpark.parking_management_service.exception.VehicleNotFoundException;
-import com.smartpark.parking_management_service.exception.VehicleNotParkedException;
-import com.smartpark.parking_management_service.mapper.ParkingSessionMapper;
-import com.smartpark.parking_management_service.repository.IParkingLotRepository;
-import com.smartpark.parking_management_service.repository.IParkingSessionRepository;
-import com.smartpark.parking_management_service.repository.IParkingSessionStatusRepository;
-import com.smartpark.parking_management_service.repository.IVehicleRepository;
 import com.smartpark.parking_management_service.util.ParkingFeeUtil;
 import com.smartpark.parking_management_service.util.ParkingTimeUtil;
-
-
-
+import com.smartpark.parking_management_service.entity.VehicleEntity;
+import com.smartpark.parking_management_service.entity.ParkingLotEntity;
+import com.smartpark.parking_management_service.entity.ParkingSessionEntity;
+import com.smartpark.parking_management_service.mapper.ParkingSessionMapper;
+import com.smartpark.parking_management_service.constant.ParkingSessionStatus;
+import com.smartpark.parking_management_service.dto.response.ParkedVehicleDTO;
+import com.smartpark.parking_management_service.repository.IVehicleRepository;
+import com.smartpark.parking_management_service.repository.IParkingLotRepository;
+import com.smartpark.parking_management_service.entity.ParkingSessionStatusEntity;
+import com.smartpark.parking_management_service.exception.ParkingLotFullException;
+import com.smartpark.parking_management_service.exception.VehicleNotFoundException;
+import com.smartpark.parking_management_service.exception.VehicleNotParkedException;
+import com.smartpark.parking_management_service.dto.request.ParkingSessionRequestDTO;
+import com.smartpark.parking_management_service.repository.IParkingSessionRepository;
+import com.smartpark.parking_management_service.exception.ParkingLotNotFoundException;
+import com.smartpark.parking_management_service.dto.response.ParkingSessionResponseDTO;
+import com.smartpark.parking_management_service.exception.VehicleAlreadyParkedException;
+import com.smartpark.parking_management_service.repository.IParkingSessionStatusRepository;
 
 @Service
 @Component
@@ -158,5 +154,26 @@ public class ParkingSessionService {
 		return parkingSessionMapper.toResponseDTO(updatedEntity);
 	}
 	
-	
+	public List<ParkedVehicleDTO> getVehiclesInParkingLot(String lotId) {
+
+	    List<ParkingSessionEntity> sessions =
+	            parkingSessionRepository.findByParkingLot_LotIdAndExitTimeIsNull(lotId);
+
+	    return sessions.stream()
+	            .map(session -> {
+
+	                VehicleEntity vehicle = session.getVehicle();
+
+	                ParkedVehicleDTO dto = new ParkedVehicleDTO();
+
+	                dto.setLicensePlateNumber(vehicle.getLicensePlate());
+	                dto.setOwnerName(vehicle.getOwnerFirstName() + " " + vehicle.getOwnerLastName());
+	                dto.setVehicleType(vehicle.getVehicle().getVehicleType());
+	                dto.setParkingLocation(session.getParkingLot().getLocation());
+	                dto.setEntryTime(session.getEntryTime());
+
+	                return dto;
+
+	            }).toList();
+	}
 }

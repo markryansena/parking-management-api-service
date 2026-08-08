@@ -1,5 +1,6 @@
 package com.smartpark.parking_management_service.service;
 
+import java.sql.Timestamp;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -49,5 +50,13 @@ public class ParkingLotService {
 		 		 
 		 return dto;
 	}
+	
+	public ParkingLotDTO save(ParkingLotDTO dto) {
+		
+		ParkingLotEntity entity = parkingLotMapper.toEntity(dto);
+				
+		return parkingLotMapper.toDTO(parkingLotRepository.save(entity));	
+	}
+		
 	
 }
