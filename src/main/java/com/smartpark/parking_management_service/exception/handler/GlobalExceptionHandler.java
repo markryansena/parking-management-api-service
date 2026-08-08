@@ -16,6 +16,7 @@ import com.smartpark.parking_management_service.exception.VehicleAlreadyParkedEx
 import com.smartpark.parking_management_service.exception.VehicleAlreadyRegisteredException;
 import com.smartpark.parking_management_service.exception.VehicleNotFoundException;
 import com.smartpark.parking_management_service.exception.VehicleNotParkedException;
+import com.smartpark.parking_management_service.exception.VehicleTypeNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -106,6 +107,17 @@ public class GlobalExceptionHandler {
         response.put("result", ex.getMessage());
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                             .body(response);
+    }
+	
+	@ExceptionHandler(VehicleTypeNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleVehicleTypeNotFound(
+    		InvalidCredentialsException ex) {
+
+        Map<String, String> response = new HashMap<>();
+        response.put("result", ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
                              .body(response);
     }
 	

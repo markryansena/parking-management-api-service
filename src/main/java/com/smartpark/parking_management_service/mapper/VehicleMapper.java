@@ -1,5 +1,6 @@
 package com.smartpark.parking_management_service.mapper;
 
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,8 +22,8 @@ public class VehicleMapper {
 		}
 		
 		VehicleDTO dto = new VehicleDTO();
-		dto.setVehicleId(entity.getVehicleId());
-		dto.setVehicleTypeId(entity.getVehicleTypeId());
+		dto.setVehicleId(entity.getVehicleId());		
+		dto.setVehicleTypeId(entity.getVehicle().getVehicleTypeId());
 		dto.setLicensePlate(entity.getLicensePlate());
 		dto.setOwnerFirstName(entity.getOwnerFirstName());
 		dto.setOwnerLastName(entity.getOwnerLastName());
@@ -38,6 +39,19 @@ public class VehicleMapper {
 		return entityList.stream()
 				.map(this::toDTO)
 				.collect(Collectors.toList());
+	}
+	
+	public VehicleEntity toEntity (VehicleDTO vehicleDto) {
+		
+		VehicleEntity entity = new VehicleEntity();
+		
+		entity.setVehicleId(vehicleDto.getVehicleId());		
+		entity.setLicensePlate(vehicleDto.getLicensePlate());
+		entity.setOwnerFirstName(vehicleDto.getOwnerFirstName());
+		entity.setOwnerLastName(vehicleDto.getOwnerLastName());
+		entity.setLastUpdate(vehicleDto.getLastUpdate());		
+		
+		return entity;
 	}
 	
 }

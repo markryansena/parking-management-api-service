@@ -10,7 +10,7 @@ public class VehicleDTO {
 	
 	private Long vehicleId;		
 		
-	private Integer vehicleTypeId;		
+	private Long vehicleTypeId;	
 		
 	private String licensePlate;		
 		

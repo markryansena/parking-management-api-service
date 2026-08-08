@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
+import com.smartpark.parking_management_service.dto.ParkingSessionDTO;
 import com.smartpark.parking_management_service.dto.response.ParkingSessionResponseDTO;
 import com.smartpark.parking_management_service.entity.ParkingSessionEntity;
 
@@ -31,12 +32,12 @@ public class ParkingSessionMapper {
 		
 	}
 	
-	public List<ParkingSessionResponseDTO> toResponseListDTO (List<ParkingSessionEntity> entityList){
-		if (entityList == null) {
+	public List<ParkingSessionResponseDTO> toResponseListDTO (List<ParkingSessionEntity> list){
+		if (list == null) {
 			return null;
 		}
 		
-		return entityList.stream()
+		return list.stream()
 				.map(this::toResponseDTO)
 				.collect(Collectors.toList());
 	}

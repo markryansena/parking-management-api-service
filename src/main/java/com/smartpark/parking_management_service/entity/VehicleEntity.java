@@ -4,9 +4,12 @@ import java.sql.Timestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,8 +29,9 @@ public class VehicleEntity {
 	@Column(name = "VEHICLE_ID")
 	private Long vehicleId;
 	
-	@Column(name = "VEHICLE_TYPE_ID")
-	private Integer vehicleTypeId;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "VEHICLE_TYPE_ID", referencedColumnName = "VEHICLE_TYPE_ID")
+	private VehicleTypeEntity vehicle;
 	
 	@Column(name = "LICENSE_PLATE", nullable=false, length = 20)
 	private String licensePlate;

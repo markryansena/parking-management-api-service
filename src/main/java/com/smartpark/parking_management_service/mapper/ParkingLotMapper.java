@@ -1,5 +1,6 @@
 package com.smartpark.parking_management_service.mapper;
 
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
@@ -37,6 +38,20 @@ public class ParkingLotMapper {
 		return entityList.stream()
 				.map(this::toDTO)
 				.collect(Collectors.toList());
+	}
+	
+	public ParkingLotEntity toEntity (ParkingLotDTO dto) {
+		
+		ParkingLotEntity entity = new ParkingLotEntity();
+		
+		entity.setLotId(dto.getLotId());
+		entity.setLocation(dto.getLocation());
+		entity.setCapacity(dto.getCapacity());
+		entity.setOccupiedSpaces(0);
+		entity.setCostPerMinute(dto.getCostPerMinute());
+		entity.setLastUpdate(new Timestamp(System.currentTimeMillis()));
+		
+		return entity;
 	}
 	
 }
